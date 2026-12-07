@@ -1,1 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Episodios por año: Looney Tunes y Merrie Melodies</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#faf7f0;--card:#fff;--ink:#222;--mut:#6b6558;--line:#e4ddcc;--lt:#d9480f;--mm:#1c7ed6;--chip:#efe9d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--card:#232018;--ink:#f1ecde;--mut:#a79f8b;--line:#3a3526;--lt:#ff8a4c;--mm:#6cb4ff;--chip:#2d2a1e}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;line-height:1.4}
+header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem}
+p.sub{margin:0;color:var(--mut);font-size:.9rem}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar>div{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 12px;border-radius:99px;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg)}
+input[type=search]{flex:1;min-width:140px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:8px 16px 40px}
+h2{font-size:1.6rem;margin:28px 0 10px;padding-bottom:4px;border-bottom:3px solid var(--line)}
+h2 small{font-size:.8rem;color:var(--mut);font-weight:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:2/3;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;cursor:pointer;color:#fff;font-weight:bold;font-size:.9rem;overflow:hidden}
+.thumb.LT{background:repeating-linear-gradient(45deg,#d9480f 0 14px,#e8590c 14px 28px)}
+.thumb::after{content:"";position:absolute;inset:6px;border:2px solid rgba(255,255,255,.65);border-radius:6px;pointer-events:none}
+.face{display:flex;flex-direction:column;align-items:center;gap:8px;z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.face i{font-style:normal;font-size:2.1rem;letter-spacing:1px}
+.face em{font-style:normal;font-size:.95rem;line-height:1.2}
+.face u{text-decoration:none;font-size:.62rem;text-transform:uppercase;letter-spacing:1.5px;opacity:.9;font-weight:normal}
+.thumb.MM{background:repeating-linear-gradient(45deg,#1864ab 0 14px,#1c7ed6 14px 28px)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.num{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.6);color:#fff;font-size:.72rem;padding:2px 7px;border-radius:99px;z-index:2}
+.hint{position:absolute;bottom:4px;right:6px;font-size:.65rem;opacity:.85;z-index:2;font-weight:normal}
+.info{padding:8px 10px;font-size:.8rem}
+.info b{display:block;font-size:.85rem}
+.tag{color:var(--mut)}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:.8rem}
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+#viewer.open{display:flex}
+#viewer .box{background:var(--card);color:var(--ink);border-radius:12px;max-width:min(92vw,520px);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+#viewer img{display:block;max-width:100%;max-height:70vh;object-fit:contain;background:#000;margin:0 auto}
+#viewer .meta{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#viewer .meta b{display:block}
+#viewer .meta span{color:var(--mut);font-size:.85rem}
+#viewer .btns{display:flex;gap:8px;flex-wrap:wrap}
+#viewer a.dl,#viewer button{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:7px 14px;border-radius:99px;font-size:.85rem;cursor:pointer;text-decoration:none;font-family:inherit}
+#viewer a.dl{background:var(--ink);color:var(--bg)}
+.thumb.noimg{cursor:default}
+#viewer .count{display:block;margin-top:2px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>Looney Tunes y Merrie Melodies por año</h1>
+<p class="sub">Toca una portada para verla en grande y descargarla.</p>
+</header>
+<div class="bar"><div>
+<button class="chip on" data-f="all">Todos</button>
+<button class="chip" data-f="LT">Looney Tunes</button>
+<button class="chip" data-f="MM">Merrie Melodies</button>
+<input type="search" id="q" placeholder="Buscar título o año">
+</div></div>
+<main id="out"></main>
+<div id="viewer" role="dialog" aria-modal="true"><div class="box"><img id="vimg" alt=""><div class="meta"><div><b id="vtitle"></b><span id="vsub"></span><span id="vcount" class="count"></span></div><div class="btns"><button id="vprev" aria-label="Anterior">‹</button><button id="vnext" aria-label="Siguiente">›</button><a class="dl" id="vdl" download>Descargar</a><button id="vclose">Cerrar</button></div></div></div></div>
+<footer>Incluye los 1,001 cortos de 1930 a 1969 (verificados con la filmografía de Wikipedia). Entre ellos hay dos recopilatorios de 1965 (Zip Zip Hooray! y Road Runner a Go-Go) que Wikipedia no cuenta como oficiales. La numeración se recalcula sola por orden de año.</footer>
+<script src="posters.js"></script>
+<script>
+// L = Looney Tunes, M = Merrie Melodies (first letter of each entry)
+const D={
+1930:["LSinkin' in the Bathtub","LCongo Jazz","LHold Anything","LThe Booze Hangs High","LBox Car Blues","LBig Man from the North","LAin't Nature Grand!"],
+1931:["LUps 'n Downs","LDumb Patrol","LYodeling Yokels","LBosko's Holiday","LThe Tree's Knees","MLady, Play Your Mandolin!","MOne More Time","MSmile, Darn Ya, Smile!","LBosko Shipwrecked!","LBosko the Doughboy","LBosko's Soda Fountain","MYou Don't Know What You're Doin'!","MHittin' the Trail for Hallelujah Land","LBosko's Fox Hunt","MRed-Headed Baby"],
+1932:["LBosko at the Zoo","MPagan Moon","LBattling Bosko","MFreddy the Freshman","LBig-Hearted Bosko","MCrosby, Columbo, and Vallee","LBosko's Party","MGoopy Geer","LBosko and Bruno","MIt's Got Me Again!","MMoonlight for Two","LBosko's Dog Race","MThe Queen Was in the Parlor","LBosko at the Beach","MI Love a Parade","LBosko's Store","LBosko the Lumberjack","MYou're Too Careless with Your Kisses!","LRide Him, Bosko!","MI Wish I Had Wings","LBosko the Drawback","MA Great Big Bunch of You","LBosko's Dizzy Date","MThree's a Crowd","LBosko's Woodland Daze","MThe Shanty Where Santy Claus Lives"],
+1933:["LBosko in Dutch","MOne Step Ahead of My Shadow","LBosko in Person","MYoung and Healthy","LBosko the Speed King","MThe Organ Grinder","MWake Up the Gypsy in Me","LBosko's Knight-Mare","MI Like Mountain Music","LBosko the Sheep-Herder","LBeau Bosko","MShuffle Off to Buffalo","LBosko's Mechanical Man","MThe Dish Ran Away with the Spoon","LBosko the Musketeer","MWe're in the Money","LBosko's Picture Show","LBuddy's Day Out","MI've Got to Sing a Torch Song","LBuddy's Beer Garden","LBuddy's Show Boat","MSittin' on a Backyard Fence"],
+1934:["LBuddy the Gob","MPettin' in the Park","MHoneymoon Hotel","LBuddy and Towser","LBuddy's Garage","MBeauty and the Beast","MThose Were Wonderful Days","LBuddy's Trolley Troubles","MGoin' to Heaven on a Mule","LBuddy of the Apes","MHow Do I Know It's Sunday","LBuddy's Bearcats","MWhy Do I Dream Those Dreams","MThe Girl at the Ironing Board","MThe Miller's Daughter","MShake Your Powder Puff","LBuddy the Detective","MRhythm in the Bow","LBuddy the Woodsman","LBuddy's Circus","MThose Beautiful Dames","LBuddy's Adventures","MPop Goes Your Heart","LViva Buddy","LBuddy the Dentist"],
+1935:["MMr. and Mrs. Is the Name","MCountry Boy","MI Haven't Got a Hat","LBuddy's Pony Express","LBuddy's Theatre","MAlong Flirtation Walk","LBuddy of the Legion","MMy Green Fedora","LBuddy's Lost World","MInto Your Dance","LBuddy's Bug Hunt","LBuddy in Africa","MThe Country Mouse","LBuddy Steps Out","MThe Merry Old Soul","LBuddy the Gee Man","MThe Lady in Red","LA Cartoonist's Nightmare","MThe Little Dutch Plate","LHollywood Capers","LGold Diggers of '49","MBillboard Frolics","MFlowers for Madame"],
+1936:["MI Wanna Play House","LThe Phantom Ship","MThe Cat Came Back","LBoom Boom","MMiss Glory","LAlpine Antics","LThe Fire Alarm","LThe Blow Out","MI'm a Big Shot Now","LWestward Whoa","LPlane Dippy","MLet It Be Me","MI'd Love to Take Orders from You","LFish Tales","MBingo Crosbyana","LShanghaied Shipmates","MWhen I Yoo Hoo","LPorky's Pet","MI Love to Singa","LPorky the Rain-Maker","MSunday Go to Meetin' Time","LPorky's Poultry Plant","MAt Your Service Madame","LPorky's Moving Day","MToy Town Hall","LMilk and Money","MBoulevardier from the Bronx","MDon't Look Now","LLittle Beau Porky","MThe CooCoo Nut Grove","LThe Village Smithy","LPorky in the North Woods"],
+1937:["MHe Was Her Man","LPorky the Wrestler","MPigs Is Pigs","LPorky's Road Race","LPicador Porky","MI Only Have Eyes for You","MThe Fella with a Fiddle","LPorky's Romance","MShe Was an Acrobat's Daughter","LPorky's Duck Hunt","MAin't We Got Fun","LPorky and Gabby","MClean Pastures","MUncle Tom's Bungalow","LPorky's Building","MStreamlined Greta Green","MSweet Sioux","LPorky's Super Service","MEgghead Rides Again","LPorky's Badtime Story","MPlenty of Money and You","LPorky's Railroad","MA Sunbonnet Blue","LGet Rich Quick Porky","MSpeaking of the Weather","LPorky's Garden","MDog Daze","MI Wanna Be a Sailor","LRover's Rival","MThe Lyin' Mouse","LThe Case of the Stuttering Pig","MLittle Red Walking Hood","LPorky's Double Trouble","MThe Woods Are Full of Cuckoos","LPorky's Hero Agency","MSeptember in the Rain"],
+1938:["MDaffy Duck & Egghead","LPorky's Poppa","MMy Little Buckaroo","LPorky at the Crocadero","MJungle Jitters","LWhat Price Porky","MThe Sneezing Weasel","LPorky's Phoney Express","MA Star Is Hatched","LPorky's Five & Ten","MThe Penguin Parade","LPorky's Hare Hunt","MNow That Summer Is Gone","LInjun Trouble","MThe Isle of Pingo Pongo","LPorky the Fireman","MKatnip Kollege","LPorky's Party","MHave You Got Any Castles","MLove and Curses","MCinderella Meets Fella","LPorky's Spring Planting","LPorky & Daffy","MThe Major Lied 'Til Dawn","LWholly Smoke","MA-Lad-In Bagdad","MCracked Ice","MA Feud There Was","LPorky in Wackyland","MLittle Pancho Vanilla","LPorky's Naughty Nephew","MJohnny Smith and Poker-Huntas","LPorky in Egypt","MYou're an Education","MThe Night Watchman","LThe Daffy Doc","MDaffy Duck in Hollywood","LPorky the Gob","MCount Me Out","MThe Mice Will Play"],
+1939:["LThe Lone Stranger and Porky","MDog Gone Modern","LIt's an Ill Wind","MHamateur Night","MRobin Hood Makes Good","LPorky's Tire Trouble","MGold Rush Daze","MA Day at the Zoo","LPorky's Movie Mystery","MPrest-O Change-O","LChicken Jitters","MBars and Stripes Forever","MDaffy Duck and the Dinosaur","LPorky and Teabiscuit","MThugs with Dirty Mugs","LKristopher Kolumbus Jr.","MNaughty but Mice","MBelieve It or Else","LPolar Pals","MHobo Gadget Band","LScalp Trouble","MOld Glory","LPorky's Picnic","MDangerous Dan McFoo","MSnowman's Land","LWise Quacks","MHare-um Scare-um","MDetouring America","MLittle Brother Rat","LPorky's Hotel","MSioux Me","MLand of the Midnight Fun","LJeepers Creepers","MThe Little Lion Hunter","LNaughty Neighbors","MThe Good Egg","MFresh Fish","LPied Piper Porky","MFagin's Freshman","LPorky the Giant Killer","MSniffles and the Bookworm","MScrewball Football","LThe Film Fan","MThe Curious Puppy","LPorky's Last Stand"]};
+Object.assign(D,{
+1940:["MThe Early Worm Gets the Bird","LAfrica Squeaks","MMighty Hunters","MBusy Bakers","LAli-Baba Bound","MElmer's Candid Camera","LPilgrim Porky","MCross Country Detours","MConfederate Honey","MThe Bear's Tale","LSlap Happy Pappy","LPorky's Poor Fish","MThe Hardship of Miles Standish","MSniffles Takes a Trip","LYou Ought to Be in Pictures","MA Gander at Mother Goose","MTom Thumb in Trouble","LThe Chewin' Bruin","MCircus Today","MLittle Blabbermouse","LPorky's Baseball Broadcast","MThe Egg Collector","MA Wild Hare","MGhost Wanted","LPatient Porky","MCeiling Hero","MMalibu Beach Party","LCalling Dr. Porky","MStage Fright","LPrehistoric Porky","MHoliday Highlights","MGood Night Elmer","LThe Sour Puss","MWacky Wild Life","MBedtime for Sniffles","LPorky's Hired Hand","MOf Fox and Hounds","LThe Timid Toreador","MShop Look & Listen"],
+1941:["MElmer's Pet Rabbit","LPorky's Snooze Reel","MThe Fighting 69½th","MSniffles Bells the Cat","LThe Haunted Mouse","MThe Crackpot Quail","MThe Cat's Tale","LJoe Glow, the Firefly","MTortoise Beats Hare","LPorky's Bear Facts","MGoofy Groceries","MToy Trouble","LPorky's Preview","MThe Trial of Mr. Wolf","LPorky's Ant","MFarm Frolics","MHollywood Steps Out","LA Coy Decoy","MHiawatha's Rabbit Hunt","LPorky's Prize Pony","MThe Wacky Worm","LMeet John Doughboy","MThe Heckling Hare","MInki and the Lion","MAviation Vacation","LWe, the Animals Squeak!","MSport Chumpions","LThe Henpecked Duck","MSnowtime for Comedy","MAll This and Rabbit Stew","LNotes to You","MThe Brave Little Bat","MThe Bug Parade","LRobinson Crusoe, Jr.","MRookie Revue","MSaddle Silly","LPorky's Midnight Matinee","MThe Cagey Canary","MRhapsody in Rivets","MWabbit Twouble","LPorky's Pooch"],
+1942:["MHop, Skip and a Chump","LPorky's Pastry Pirates","MThe Bird Came C.O.D.","MAloha Hooey","LWho's Who in the Zoo","LPorky's Cafe","MConrad the Sailor","MCrazy Cruise","MThe Wabbit Who Came to Supper","MHorton Hatches the Egg","LSaps in Chaps","MDog Tired","LDaffy's Southern Exposure","MThe Wacky Wabbit","MThe Draft Horse","LNutty News","MLights Fantastic","LHobby Horse-Laffs","MHold the Lion, Please","LGopher Goofy","MDouble Chaser","LWacky Blackout","MBugs Bunny Gets the Boid","MFoney Fables","LThe Ducktators","MThe Squawkin' Hawk","LEatin' on the Cuff or The Moth Who Came to Dinner","MFresh Hare","LThe Impatient Patient","MFox Pop","MThe Dover Boys at Pimento University","LThe Hep Cat","MThe Sheepish Wolf","LThe Daffy Duckaroo","MThe Hare-Brained Hypnotist","MA Tale of Two Kitties","LMy Favorite Duck","MDing Dog Daddy","MCase of the Missing Hare"],
+1943:["MCoal Black and de Sebben Dwarfs","LConfusions of a Nutzy Spy","MPigs in a Polka","MTortoise Wins by a Hare","LTo Duck or Not to Duck","MThe Fifth-Column Mouse","MFlop Goes the Weasel","LHop and Go","MSuper-Rabbit","MThe Unbearable Bear","LThe Wise Quacking Duck","MGreetings Bait","LTokio Jokio","MJack-Wabbit and the Beanstalk","MThe Aristo-Cat","LYankee Doodle Daffy","MWackiki Wabbit","LPorky Pig's Feat","MTin Pan Alley Cats","LScrap Happy Daffy","MHiss and Make Up","MA Corny Concerto","MFin'n Catty","MFalling Hare","MInki and the Minah Bird","LDaffy – The Commando","MAn Itch in Time","LPuss n' Booty"],
+1944:["MLittle Red Riding Rabbit","MWhat's Cookin' Doc?","MMeatless Flyday","LTom Turk and Daffy","MBugs Bunny and the Three Bears","LI Got Plenty of Mutton","MThe Weakly Reporter","LTick Tock Tuckered","MBugs Bunny Nips the Nips","LSwooner Crooner","MRussian Rhapsody","LDuck Soup to Nuts","LAngel Puss","MSlightly Daffy","MHare Ribbin'","LBrother Brat","MHare Force","LFrom Hand to Mouse","MBirdy and the Beast","LBuckaroo Bugs","MGoldilocks and the Jivin' Bears","LPlane Daffy","MLost and Foundling","LBooby Hatched","MThe Old Grey Hare","LThe Stupid Cupid","MStage Door Cartoon"],
+1945:["LOdor-able Kitty","MHerr Meets Hare","LDraftee Daffy","MThe Unruly Hare","LTrap Happy Porky","MLife with Feathers","LBehind the Meat-Ball","MHare Trigger","LAin't That Ducky","MA Gruesome Twosome","LTale of Two Mice","MWagon Heels","LHare Conditioned","MFresh Airedale","LThe Bashful Buzzard","MPeck Up Your Troubles","LHare Tonic","MNasty Quacks"],
+1946:["LBook Revue","LBaseball Bugs","MHoliday for Shoestrings","MQuentin Quail","LBaby Bottleneck","MHare Remover","LDaffy Doodles","MHollywood Canine Canteen","LHush My Mouse","MHair-Raising Hare","LKitty Kornered","MHollywood Daffy","LAcrobatty Bunny","MThe Eager Beaver","LThe Great Piggy Bank Robbery","MBacall to Arms","LOf Thee I Sting","MWalky Talky Hawky","LRacketeer Rabbit","MFair and Worm-er","LThe Big Snooze","MThe Mouse-Merized Cat","LMouse Menace","MRhapsody Rabbit","LRoughly Squeaking"],
+1947:["MOne Meat Brawl","LGoofy Gophers","MThe Gay Anties","LScent-imental Over You","MA Hare Grows in Manhattan","LBirth of a Notion","MTweetie Pie","LRabbit Transit","MHobo Bobo","LAlong Came Daffy","MInki at the Circus","LEaster Yeggs","LCrowing Pains","MA Pest in the House","MThe Foxy Duckling","LHouse Hunting Mice","LLittle Orphan Airedale","MDoggone Cats","MSlick Hare","LMexican Joyride","MCatch as Cats Can","LA Horse Fly Fleas"],
+1948:["LGorilla My Dreams","MTwo Gophers from Texas","LA Feather in His Hare","LWhat Makes Daffy Duck","LWhat's Brewin', Bruin?","MDaffy Duck Slept Here","MA Hick, a Slick, and a Chick","MBack Alley Oproar","MI Taw a Putty Tat","MRabbit Punch","LHop, Look and Listen","MNothing But the Tooth","LBuccaneer Bunny","MBone Sweet Bone","MBugs Bunny Rides Again","LThe Rattled Rooster","LThe Up-Standing Sitter","MThe Shell Shocked Egg","LHaredevil Hare","MYou Were Never Duckier","MDough Ray Me-ow","MHot Cross Bunny","LThe Pest That Came to Dinner","MHare Splitter","LOdor of the Day","MThe Foghorn Leghorn","LA-Lad-In His Lamp","MDaffy Dilly","LKit for Cat","LThe Stupor Salesman","LRiff Raffy Daffy","MMy Bunny Lies over the Sea","MScaredy Cat"],
+1949:["LWise Quackers","MHare Do","MHoliday for Drumsticks","MAwful Orphan","LPorky Chops","LMississippi Hare","LPaying the Piper","LDaffy Duck Hunt","MRebel Rabbit","LMouse Wreckers","LHigh Diving Hare","MThe Bee-Deviled Bruin","LCurtain Razor","MBowery Bugs","MMouse Mazurka","LLong-Haired Hare","LHenhouse Henery","MKnights Must Fall","MBad Ol' Putty Tat","LThe Grey Hounded Hare","MOften an Orphan","LThe Windblown Hare","MDough for the Do-Do","LFast and Furry-ous","MEach Dawn I Crow","MFrigid Hare","LSwallow the Leader","MBye, Bye Bluebeard","LFor Scent-imental Reasons","MHippety Hopper","LWhich Is Witch","LBear Feat","MRabbit Hood","LA Ham in a Role"]});
+Object.assign(D,{
+1950:["MHome, Tweet Home","MHurdy-Gurdy Hare","LBoobs in the Woods","LMutiny on the Bunny","LThe Lion's Busy","LThe Scarlet Pumpernickel","MHomeless Hare","MStrife with Father","MThe Hypo-Chondri-Cat","LBig House Bunny","LThe Leghorn Blows at Midnight","MHis Bitter Half","MAn Egg Scramble","LWhat's Up, Doc?","LAll a Bir-r-r-d","L8 Ball Bunny","LIt's Hummer Time","MGolden Yeggs","MHillbilly Hare","MDog Gone South","LThe Ducksters","MA Fractured Leghorn","MBunker Hill Bunny","MCanary Row","MStooge for a Mouse","LPop 'im Pop!","LBushy Hare","LCaveman Inki","MDog Collared","LRabbit of Seville","LTwo's a Crowd"],
+1951:["MHare We Go","MA Fox in a Fix","LCanned Feud","LRabbit Every Monday","LPutty Tat Trouble","MCorn Plastered","MBunny Hugged","MScent-imental Romeo","LA Bone for a Bone","LThe Fair-Haired Hare","MA Hound for Trouble","MEarly to Bet","LRabbit Fire","MRoom and Bird","LChow Hound","MFrench Rarebit","LThe Wearing of the Grin","MLeghorn Swoggled","LHis Hare-Raising Tale","MCheese Chasers","LLovelorn Leghorn","MTweety's S.O.S.","MBallot Box Bunny","LA Bear for Punishment","MSleepy Time Possum","MDrip-Along Daffy","MBig Top Bunny","LTweet Tweet Tweety","LThe Prize Pest"],
+1952:["LWho's Kitten Who?","LOperation: Rabbit","MFeed the Kitty","LGift Wrapped","MFoxy by Proxy","LThumb Fun","L14 Carrot Rabbit","MLittle Beau Pepé","MKiddin' the Kitten","LWater, Water Every Hare","MLittle Red Rodent Hood","LSock a Doodle Do","MBeep, Beep","LThe Hasty Hare","LAin't She Tweet","MThe Turn-Tale Wolf","MCracked Quack","MOily Hare","LHoppy-Go-Lucky","MGoing! Going! Gosh!","LA Bird in a Guilty Cage","LMouse-Warming","MRabbit Seasoning","MThe EGGcited Rooster","MTree for Two","LThe Super Snooper","MRabbit's Kin","MTerrier-Stricken","LFool Coverage","LHare Lift"],
+1953:["LDon't Give Up the Sheep","LSnow Business","MA Mouse Divided","LForward March Hare","LKiss Me Cat","MDuck Amuck","MUpswept Hare","LA Peck o' Trouble","MFowl Weather","MMuscle Tussle","LSouthern Fried Rabbit","LAnt Pasted","MMuch Ado About Nutting","LThere Auto Be a Law","MHare Trimmed","MTom Tom Tomcat","LWild Over You","MDuck Dodgers in the 24½th Century","LBully for Bugs","LPlop Goes the Weasel","MCat-Tails for Two","LA Street Cat Named Sylvester","MZipping Along","LLumber Jack-Rabbit","MDuck! Rabbit, Duck!","LEasy Peckin's","MCatty Cornered","LOf Rice and Hen","MCats A-Weigh!","LRobot Rabbit","LPunch Trunk"],
+1954:["LDog Pounded","MCaptain Hareblower","MI Gopher You","LFeline Frame-Up","MWild Wife","MNo Barking","LBugs and Thugs","LThe Cats Bah","LDesign for Leaving","MBell Hoppy","LNo Parking Hare","LDr. Jerkyl's Hide","MClaws for Alarm","LLittle Boy Boo","LDevil May Hare","MMuzzle Tough","MThe Oily American","LBewitched Bunny","LSatan's Waitin'","MStop! Look! And Hasten!","LYankee Doodle Bugs","LGone Batty","MGoo Goo Goliath","LBy Word of Mouse","LFrom A to Z-Z-Z-Z","MQuack Shot","MMy Little Duckaroo","MSheep Ahoy","MBaby Buggy Bunny"],
+1955:["MPizzicato Pussycat","MFeather Dusted","MPests for Guests","MBeanstalk Bunny","LAll Fowled Up","MStork Naked","MLighthouse Mouse","LSahara Hare","LSandy Claws","LThe Hole Idea","LReady, Set, Zoom!","MHare Brush","MPast Perfumance","MTweety's Circus","LRabbit Rampage","LLumber Jerks","MThis Is a Life?","LDouble or Mutton","MJumpin' Jupiter","MA Kiddies Kitty","LHyde and Hare","LDime to Retire","MSpeedy Gonzales","MKnight-mare Hare","MTwo Scent's Worth","LRed Riding Hoodwinked","LRoman Legion-Hare","LHeir-Conditioned","LGuided Muscle","MPappy's Puppy","MOne Froggy Evening"],
+1956:["MBugs' Bonnets","LToo Hop to Handle","LWeasel Stop","MThe High and the Flighty","LBroom-Stick Bunny","MRocket Squad","LTweet and Sour","MHeaven Scent","LMixed Master","LRabbitson Crusoe","LGee Whiz-z-z-z-z-z-z","MTree Cornered Tweety","MThe Unexpected Pest","MNapoleon Bunny-Part","MTugboat Granny","LStupor Duck","LBarbary Coast Bunny","MRocket-Bye Baby","MHalf-Fare Hare","LRaw! Raw! Rooster!","MThe Slap-Hoppy Mouse","LA Star Is Bored","LDeduce, You Say!","MYankee Dood It","MWideo Wabbit","LThere They Go-Go-Go!","MTwo Crows from Tacos","LThe Honey-Mousers","MTo Hare Is Human"],
+1957:["LThree Little Bops","MTweet Zoo","LScrambled Aches","MAli Baba Bunny","LGo Fly a Kit","MTweety and the Beanstalk","MBedevilled Rabbit","MBoyhood Daze","LCheese It, the Cat!","MFox-Terror","LPiker's Peak","LSteal Wool","LBoston Quackie","MWhat's Opera, Doc?","LTabasco Road","MBirds Anonymous","MDucking the Devil","LBugsy and Mugsy","MZoom and Bored","LGreedy for Tweety","MTouché and Go","LShow Biz Bugs","MMouse-Taken Identity","LGonzales' Tamales","MRabbit Romeo"],
+1958:["MDon't Axe Me","LTortilla Flaps","MHare-Less Wolf","LA Pizza Tweety-Pie","MRobin Hood Daffy","LHare-Way to the Stars","MWhoa, Be-Gone!","LA Waggily Tale","MFeather Bluster","LNow Hare This","MTo Itch His Own","LDog Tales","LKnighty Knight Bugs","MWeasel While You Work","MA Bird in a Bonnet","LHook, Line and Stinker","LPre-Hysterical Hare","LGopher Broke","MHip Hip-Hurry!","MCat Feud"],
+1959:["LBaton Bunny","MMouse-Placed Kitten","LChina Jones","MHare-Abian Nights","MTrick or Tweet","MThe Mouse That Jack Built","MApes of Wrath","LHot-Rod and Reel!","LA Mutt in a Rut","MBackwoods Bunny","MReally Scent","LMexicali Shmoes","MTweet and Lovely","LWild and Woolly Hare","LCat's Paw","LHere Today, Gone Tamale","MBonanza Bunny","LA Broken Leghorn","MWild About Hurry","LA Witch's Tangled Hare","MUnnatural History","LTweet Dreams","MPeople Are Bunny"]});
+Object.assign(D,{
+1960:["LFastest with the Mostest","MWest of the Pesos","LHorse Hare","MWild Wild World","LGoldimouse and the Three Cats","MPerson to Bunny","LWho Scent You?","MHyde and Go Tweet","LRabbit's Feat","MCrockett-Doodle-Do","LMouse and Garden","MReady, Woolen and Able","LMice Follies","MFrom Hare to Heir","MThe Dixie Fryer","LHopalong Casualty","MTrip for Tat","MDog Gone People","LHigh Note","MLighter Than Hare"],
+1961:["LCannery Woe","MZip 'N Snort","LHoppy Daze","MThe Mouse on 57th Street","MStrangled Eggs","LBirds of a Father","MD' Fightin' Ones","LThe Abominable Snow Rabbit","LLickety-Splat","LA Scent of the Matterhorn","LThe Rebel Without Claws","MCompressed Hare","LThe Pied Piper of Guadalupe","LPrince Violent","LDaffy's Inn Trouble","LWhat's My Lion?","MBeep Prepared","MThe Last Hungry Cat","MNelly's Folly"],
+1962:["LWet Hare","MA Sheep in the Deep","LFish and Slips","MQuackodile Tears","MCrows' Feat","LMexican Boarders","MBill of Hare","MZoom at the Top","LThe Slick Chick","LLouvre Come Back to Me!","MHoney's Money","LThe Jet Cage","MMother Was a Rooster","LGood Noose","LShishkabugs","LMartian Through Georgia"],
+1963:["MI Was a Teenage Thumb","MDevil's Feud Cake","MFast Buck Duck","LThe Million Hare","LMexican Cat Dance","LNow Hear This","MWoolen Under Where","LHare-Breadth Hurry","MBanty Raids","MChili Weather","MThe Unmentionables","MAqua Duck","MMad as a Mars Hare","MClaws in the Lease","MTransylvania 6-5000","MTo Beep or Not to Beep"],
+1964:["LDumb Patrol","LA Message to Gracias","MBartholomew Versus the Wheel","LFreudy Cat","MDr. Devil and Mr. Hare","LNuts and Volts","LThe Iceman Ducketh","LWar and Pieces","MHawaiian Aye Aye","LFalse Hare","LSeñorella and the Glass Huarache","LPancho's Hideaway","MRoad to Andalay"],
+1965:["LZip Zip Hooray!","LIt's Nice to Have a Mouse Around the House","MCats and Bruises","MRoad Runner a Go-Go","MThe Wild Chase","LMoby Duck","MAssault and Peppered","LWell Worn Daffy","LSuppressed Duck","MCorn on the Cop","MRushing Roulette","MRun, Run, Sweet Road Runner","LTease for Two","LTired and Feathered","MBoulder Wham!","LChili Corn Corny","MJust Plane Beep","MHairied and Hurried","MGo Go Amigo","LHighway Runnery","MChaser on the Rocks"],
+1966:["LThe Astroduck","LShot and Bothered","MOut and Out Rout","MMucho Locos","LThe Solid Tin Coyote","MMexican Mousepiece","LClippety Clobbered","LDaffy Rents","LA-Haunting We Will Go","MSnow Excuse","LA Squeak in the Deep","MFeather Finger","LSwing Ding Amigo","LSugar and Spies","MA Taste of Catnip"],
+1967:["MDaffy's Diner","LQuacker Tracker","MThe Music Mice-Tro","LThe Spy Swatter","MSpeedy Ghost to Town","LRodent to Stardom","MGo Away Stowaway","LCool Cat","MMerlin the Magic Mouse","LFiesta Fiasco"],
+1968:["LHocus Pocus Pow Wow","MBig Game Haunt","LSkyscraper Caper","LHippydrome Tiger","MFeud with a Dude","LSee Ya Later Gladiator","L3 Ring Wing-Ding","LFlying Circus","MChimp and Zee","LBunny and Claude (We Rob Carrot Patches)"],
+1969:["MThe Great Carrot Train Robbery","LFistic Mystic","LRabbit Stew and Rabbits Too!","MShamrock and Roll","LBugged by a Bee","MInjun Trouble"]});
+const BASE=[];
+Object.keys(D).forEach(y=>D[y].forEach(s=>BASE.push([+y,s.slice(1),s[0]==="L"?"LT":"MM"])));
+// Base list: [year, title, series]
+const EPISODES=[...BASE,
+[1930,"Sinkin' in the Bathtub","LT"],[1930,"Congo Jazz","LT"],[1930,"Hold Anything","LT"],
+[1931,"Lady, Play Your Mandolin!","MM"],[1931,"Smile, Darn Ya, Smile!","MM"],[1931,"One More Time","MM"],
+[1935,"I Haven't Got a Hat","MM"],[1935,"Gold Diggers of '49","MM"],
+[1936,"Porky's Poultry Plant","LT"],
+[1937,"Porky's Duck Hunt","LT"],[1937,"Uncle Tom's Bungalow","MM"],
+[1938,"Porky's Hare Hunt","LT"],[1938,"Porky in Wackyland","LT"],
+[1939,"Hare-um Scare-um","MM"],[1939,"Daffy Duck and the Dinosaur","MM"],
+[1940,"A Wild Hare","MM"],
+[1941,"Hiawatha's Rabbit Hunt","MM"],
+[1942,"The Wabbit Who Came to Supper","MM"],
+[1943,"Falling Hare","MM"],
+[1944,"Little Red Riding Rabbit","LT"],
+[1945,"Herr Meets Hare","MM"],
+[1946,"Baseball Bugs","MM"],
+[1948,"Haredevil Hare","MM"],
+[1950,"Rabbit of Seville","LT"],
+[1953,"Duck Amuck","MM"],
+[1955,"Speedy Gonzales","MM"],
+[1957,"What's Opera, Doc?","MM"],
+[1958,"Knighty Knight Bugs","LT"],
+[1961,"Beep Prepared","MM"],
+[1964,"Dr. Devil and Mr. Hare","MM"]
+].filter((e,i,a)=>a.findIndex(x=>x[0]===e[0]&&x[1].toLowerCase()===e[1].toLowerCase())===i).sort((a,b)=>a[0]-b[0]).map((e,i)=>({n:i+1,y:e[0],t:e[1],s:e[2]}));
 
+const SERIES_NAME={LT:"Looney Tunes",MM:"Merrie Melodies"};
+const POSTERS=window.POSTERS||{};let filter="all";
+const out=document.getElementById("out");
+
+function render(){
+  const q=document.getElementById("q").value.toLowerCase().trim();
+  const lista=EPISODES.filter(e=>(filter==="all"||e.s===filter)&&(!q||e.t.toLowerCase().includes(q)||String(e.y).includes(q)));
+  out.innerHTML="";
+  if(!lista.length){out.innerHTML='<div class="empty">No hay resultados.</div>';return}
+  const porAnio={};
+  lista.forEach(e=>(porAnio[e.y]=porAnio[e.y]||[]).push(e));
+  Object.keys(porAnio).forEach(y=>{
+    const h=document.createElement("h2");
+    h.id="y"+y;
+    h.innerHTML=y+" <small>"+porAnio[y].length+" episodio"+(porAnio[y].length>1?"s":"")+"</small>";
+    out.appendChild(h);
+    const g=document.createElement("div");g.className="grid";
+    porAnio[y].forEach(e=>{
+      const c=document.createElement("div");c.className="card";
+      const th=document.createElement("div");th.className="thumb "+e.s;
+      th.innerHTML='<span class="num">#'+e.n+'</span>';
+      const src=POSTERS[e.n]?"posters/"+POSTERS[e.n]:null;
+      if(src){const im=document.createElement("img");im.src=src;im.alt=e.t;im.loading="lazy";th.appendChild(im)}
+      else{const s=document.createElement("span");s.className="face";s.innerHTML='<i>'+e.y+'</i><em></em><u>'+SERIES_NAME[e.s]+'</u>';s.querySelector("em").textContent=e.t;th.appendChild(s);
+        th.classList.add("noimg")}
+      if(src)th.onclick=()=>openViewer(e.n);
+      const inf=document.createElement("div");inf.className="info";
+      const b=document.createElement("b");b.textContent=e.t;
+      const t=document.createElement("span");t.className="tag";t.textContent=SERIES_NAME[e.s]+" · "+e.y;
+      inf.append(b,t);c.append(th,inf);g.appendChild(c);
+    });
+    out.appendChild(g);
+  });
+}
+const viewer=document.getElementById("viewer");
+let current=0;
+function withPoster(){return EPISODES.filter(e=>POSTERS[e.n])}
+function openViewer(n){
+  const e=EPISODES.find(x=>x.n===n);if(!e||!POSTERS[n])return;
+  current=n;
+  const src="posters/"+POSTERS[n];
+  document.getElementById("vimg").src=src;
+  document.getElementById("vimg").alt=e.t;
+  document.getElementById("vtitle").textContent="#"+e.n+" · "+e.t;
+  document.getElementById("vsub").textContent=SERIES_NAME[e.s]+" · "+e.y;
+  const dl=document.getElementById("vdl");dl.href=src;dl.setAttribute("download",POSTERS[n]);
+  const l=withPoster();
+  document.getElementById("vcount").textContent=(l.findIndex(x=>x.n===n)+1)+" de "+l.length;
+  viewer.classList.add("open");
+}
+function closeViewer(){viewer.classList.remove("open");document.getElementById("vimg").src=""}
+function step(d){
+  const l=withPoster();const i=l.findIndex(e=>e.n===current);
+  if(i<0||!l.length)return;
+  openViewer(l[(i+d+l.length)%l.length].n);
+}
+document.getElementById("vclose").onclick=closeViewer;
+document.getElementById("vprev").onclick=()=>step(-1);
+document.getElementById("vnext").onclick=()=>step(1);
+viewer.addEventListener("click",ev=>{if(ev.target===viewer)closeViewer()});
+document.addEventListener("keydown",ev=>{
+  if(!viewer.classList.contains("open"))return;
+  if(ev.key==="Escape")closeViewer();
+  if(ev.key==="ArrowLeft")step(-1);
+  if(ev.key==="ArrowRight")step(1);
+});
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");filter=b.dataset.f;render()});
+document.getElementById("q").oninput=render;
+render();
+</script>
+</body>
+</html>
